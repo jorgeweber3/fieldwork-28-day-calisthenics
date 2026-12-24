@@ -1,0 +1,17 @@
+{
+  "name": "Fieldwork — 28-Day Calisthenics",
+  "short_name": "Fieldwork",
+  "description": "A progressive bodyweight training plan with daily exercises and progress tracking.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5ef",
+  "theme_color": "#17251e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

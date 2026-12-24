@@ -1,0 +1,447 @@
+:root {
+  color-scheme: light;
+  --ink: #17251e;
+  --muted: #78827b;
+  --paper: #f5f5ef;
+  --card: #fff;
+  --line: #e7e9e2;
+  --green: #b7ee76;
+  --green-dark: #193020;
+  --orange: #e98f60;
+  --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--sans);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 2% 5%, rgba(183, 238, 118, .14), transparent 25rem),
+    var(--paper);
+}
+
+button { font: inherit; }
+
+.app-shell {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.topbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(23, 37, 30, .1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  font: 800 13px var(--sans);
+  letter-spacing: .13em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  color: var(--green-dark);
+  background: var(--green);
+  border-radius: 11px 3px 11px 3px;
+  font: 800 19px var(--sans);
+  letter-spacing: 0;
+}
+
+.brand-sub {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font: 500 9px var(--mono);
+  letter-spacing: .15em;
+}
+
+.icon-button {
+  border: 1px solid var(--line);
+  background: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.intro {
+  padding: 58px 0 35px;
+  max-width: 690px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #748176;
+  font: 500 10px var(--mono);
+  letter-spacing: .17em;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1 {
+  margin-bottom: 18px;
+  font: 700 clamp(38px, 5vw, 58px)/1.07 var(--sans);
+  letter-spacing: -.055em;
+}
+
+h1 span { color: #87976f; }
+
+.intro-copy {
+  max-width: 525px;
+  margin: 0;
+  color: #707a72;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.progress-panel {
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  background: var(--green-dark);
+  border-radius: 14px;
+  color: white;
+}
+
+.progress-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.progress-copy .eyebrow { color: #acb7ac; margin-bottom: 5px; }
+.progress-copy strong { font: 600 14px var(--sans); }
+.progress-percent { color: var(--green); font: 500 13px var(--mono); }
+
+.progress-track {
+  height: 5px;
+  overflow: hidden;
+  background: rgba(255,255,255,.17);
+  border-radius: 8px;
+}
+
+.progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--green);
+  border-radius: inherit;
+  transition: width .25s ease;
+}
+
+.weight-panel {
+  margin-bottom: 28px;
+  padding: 21px 24px 17px;
+  background: white;
+  border: 1px solid rgba(23, 37, 30, .06);
+  border-radius: 14px;
+  box-shadow: 0 10px 35px rgba(34, 46, 34, .035);
+}
+
+.weight-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.weight-heading .eyebrow { margin-bottom: 5px; }
+.weight-heading h2 {
+  margin: 0;
+  font: 700 18px var(--sans);
+  letter-spacing: -.035em;
+}
+
+.privacy-note { color: #929a92; font-size: 10px; }
+
+#weight-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 100px auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.weight-field { display: grid; gap: 6px; }
+.weight-field > span { color: #68746b; font-size: 11px; font-weight: 600; }
+
+.weight-field input, .weight-field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  color: var(--ink);
+  background: #fafbf8;
+  border: 1px solid #e6e9e1;
+  border-radius: 7px;
+  font: 500 13px var(--sans);
+}
+
+.weight-field input:focus, .weight-field select:focus {
+  outline: 2px solid #a9d879;
+  outline-offset: 1px;
+}
+
+.save-weight-button {
+  height: 40px;
+  padding: 0 14px;
+  color: var(--green-dark);
+  background: #edf7e2;
+  border: 1px solid #dceccd;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.save-weight-button:hover { background: #e4f2d5; }
+.weight-status { margin: 12px 0 0; color: #78827b; font-size: 11px; }
+
+.program-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.day-picker, .workout-card {
+  background: var(--card);
+  border: 1px solid rgba(23, 37, 30, .06);
+  border-radius: 14px;
+  box-shadow: 0 10px 35px rgba(34, 46, 34, .035);
+}
+
+.day-picker { padding: 22px 18px 18px; }
+
+.picker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 14px;
+}
+
+.picker-heading .eyebrow { margin-bottom: 5px; }
+.picker-heading h2 {
+  margin: 0;
+  font: 700 20px var(--sans);
+  letter-spacing: -.04em;
+}
+
+.text-button {
+  padding: 5px 0;
+  color: #7d897e;
+  background: none;
+  border: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.text-button:hover { color: var(--ink); }
+
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.day-button {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 2px;
+  color: #647067;
+  background: #f7f8f4;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+
+.day-button:hover { transform: translateY(-1px); border-color: #d7ddce; }
+.day-button[aria-current="true"] { color: var(--ink); background: #edfadf; border-color: #d3ecb6; }
+.day-number { font: 600 13px var(--mono); }
+.day-kind { color: #8a938c; font-size: 8px; line-height: 1; text-transform: uppercase; }
+.day-button.is-done::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  background: #78b443;
+  border-radius: 50%;
+}
+
+.workout-card { padding: 28px 32px 24px; }
+
+.workout-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.workout-heading .eyebrow { margin-bottom: 9px; }
+.workout-heading h2 {
+  margin-bottom: 7px;
+  font: 700 29px var(--sans);
+  letter-spacing: -.045em;
+}
+
+.workout-summary {
+  max-width: 450px;
+  margin-bottom: 0;
+  color: #78827b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.duration-badge {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 18px auto;
+  grid-template-rows: 22px 14px;
+  align-items: center;
+  padding: 9px 11px;
+  color: var(--green-dark);
+  background: #f0f7e9;
+  border-radius: 9px;
+}
+
+.duration-badge > span { grid-row: 1 / span 2; font-size: 19px; }
+.duration-badge strong { font: 700 17px var(--sans); text-align: center; }
+.duration-badge small { color: #778273; font: 500 8px var(--mono); text-align: center; }
+
+.session-note {
+  margin: 22px 0 23px;
+  padding: 12px 14px;
+  color: #58664f;
+  background: #f5f8f1;
+  border-left: 2px solid #a8d575;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.exercise-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.exercise-heading h3 { margin: 0; font: 700 14px var(--sans); }
+.exercise-heading span { color: #929a92; font-size: 11px; }
+.exercise-list { margin: 0; padding: 0; list-style: none; }
+
+.exercise-item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 64px;
+  border-bottom: 1px solid #eff0ec;
+}
+
+.exercise-index {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  color: #778271;
+  background: #f3f5ef;
+  border-radius: 50%;
+  font: 500 11px var(--mono);
+}
+
+.exercise-name { margin-bottom: 3px; font-size: 13px; font-weight: 600; }
+.exercise-detail { margin: 0; color: #8a938c; font-size: 11px; }
+.exercise-dose { color: #24352a; font: 600 12px var(--mono); text-align: right; white-space: nowrap; }
+
+.coach-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 20px 0;
+}
+
+.coach-icon { color: #7eac4d; font-size: 17px; }
+.coach-note p { margin: 0; color: #7c857d; font-size: 11px; line-height: 1.6; }
+.coach-note strong { color: #465348; }
+
+.complete-button {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  color: var(--green-dark);
+  background: var(--green);
+  border: 0;
+  border-radius: 8px;
+  font: 700 13px var(--sans);
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+
+.complete-button:hover { background: #a9e566; transform: translateY(-1px); }
+.complete-button.is-complete { color: white; background: #38533c; }
+.complete-button span:first-child { font-size: 17px; }
+.safety-footnote { margin: 13px 0 0; color: #99a099; font-size: 10px; line-height: 1.5; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 2px 32px;
+  color: #909890;
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+}
+
+@media (max-width: 780px) {
+  .app-shell { width: min(100% - 36px, 620px); }
+  .intro { padding: 42px 0 27px; }
+  .program-layout { grid-template-columns: 1fr; gap: 14px; }
+  .day-picker { padding: 17px 15px 14px; }
+  .day-list { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .day-button { min-height: 43px; }
+  .day-kind { font-size: 7px; }
+  .workout-card { padding: 23px 20px 20px; }
+  #weight-form { grid-template-columns: 1fr 1fr; }
+  .unit-field { grid-column: 1; }
+  .save-weight-button { grid-column: 2; grid-row: 2; }
+}
+
+@media (max-width: 420px) {
+  .app-shell { width: calc(100% - 28px); }
+  .topbar { height: 68px; }
+  .intro { padding-top: 34px; }
+  h1 { font-size: 39px; }
+  .progress-panel { padding: 17px; }
+  .weight-panel { padding: 17px; }
+  .day-list { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .day-button { min-height: 39px; border-radius: 6px; }
+  .day-number { font-size: 11px; }
+  .day-kind { font-size: 6px; }
+  .workout-heading h2 { font-size: 25px; }
+  .workout-card { padding: 20px 16px 17px; }
+  footer { gap: 12px; font-size: 8px; }
+}
